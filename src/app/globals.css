@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .page-shell {
+    @apply max-w-4xl mx-auto py-16 md:py-20;
+  }
+
+  .page-header {
+    @apply max-w-3xl;
+  }
+
+  .page-title {
+    @apply text-3xl md:text-4xl font-semibold tracking-tight text-foreground;
+  }
+
+  .page-intro {
+    @apply mt-5 text-lg leading-relaxed text-foreground/75;
+  }
+
+  .section-block {
+    @apply mt-14 md:mt-16;
+  }
+
+  .section-title {
+    @apply text-xl font-semibold text-foreground;
+  }
+
+  .section-body {
+    @apply mt-4 text-foreground/80 leading-relaxed;
+  }
+
+  .meta-text {
+    @apply text-sm text-foreground/60;
+  }
+
+  .eyebrow-text {
+    @apply text-xs font-medium text-foreground-muted uppercase tracking-wider;
+  }
+}
+
