@@ -1,23 +1,27 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
 import { aboutContent } from "@/content/about";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export default function AboutPreview() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useScrollReveal(sectionRef);
+
   return (
-    <section className="py-14 md:py-16 border-t border-gray-200">
-      <div className="max-w-6xl mx-auto px-6 md:px-8">
-        <span className="text-xs font-medium text-foreground-muted uppercase tracking-wider">
-          About
-        </span>
-        <h2 className="mt-2 text-2xl font-semibold text-foreground">
-          Operator perspective
-        </h2>
+    <section ref={sectionRef} className="home-section home-section-bordered">
+      <div className="home-section-inner">
+        <span className="scroll-reveal home-eyebrow" data-reveal>About</span>
+        <h2 className="scroll-reveal home-heading" data-reveal>Operator perspective</h2>
         <div className="max-w-2xl mt-6">
-          <p className="text-foreground/80 leading-relaxed">
+          <p className="scroll-reveal leading-relaxed text-foreground/80" data-reveal>
             {aboutContent.mission}
           </p>
           <Link
             href="/about"
-            className="mt-6 inline-flex items-center text-accent font-medium border-b border-accent hover:border-accent/70 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+            className="scroll-reveal home-link-inline mt-6 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+            data-reveal
           >
             How I approach operations
           </Link>

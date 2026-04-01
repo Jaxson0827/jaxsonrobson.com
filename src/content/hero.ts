@@ -1,7 +1,7 @@
 export const heroContent = {
   name: "Jaxson Robson",
   positioningStatement:
-    "I focus on building structure inside growing organizations - improving processes, documentation, and execution across teams through real operational experience in manufacturing and cross-functional projects.",
+    "Building the operational structure that makes growing teams execute reliably — processes, documentation, and cross-functional coordination.",
   focusAreas: [
     "Operations systems",
     "Process documentation",
@@ -10,10 +10,10 @@ export const heroContent = {
     "Team leadership",
   ],
   credibilityHighlights: [
-    "Execution focused",
-    "3+ leadership roles",
-    "Operations and manufacturing exposure",
-    "Process documentation experience",
+    "Led 6-person consulting engagement",
+    "40% faster leadership ramp-up",
+    "25% process time reduction",
+    "$8K annual cost savings delivered",
   ],
   photoUrl: null as string | null,
 };

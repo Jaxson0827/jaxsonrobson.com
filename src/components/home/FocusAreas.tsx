@@ -1,26 +1,57 @@
+"use client";
+
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { experience } from "@/content/resume";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+import ConnectorLines from "./ConnectorLines";
 
 export default function FocusAreas() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useScrollReveal(sectionRef, { stagger: 0.08 });
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || revealed) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => setRevealed(true), 800);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [revealed]);
+
   const primaryRole = experience[0];
   const secondRole = experience[1];
   const thirdRole = experience[2];
 
   const proofCards = [
     {
-      title: "System built",
+      title: "Documentation systems",
       description:
         secondRole?.bullets?.[1] ??
         "Built documentation and repeatable planning systems for team execution.",
     },
     {
-      title: "Execution improved",
+      title: "Process optimization",
       description:
         thirdRole?.bullets?.[0] ??
         "Improved workflow speed and coordination through structured process changes.",
     },
     {
-      title: "Leadership applied",
+      title: "Cross-functional delivery",
       description:
         primaryRole?.bullets?.[0] ??
         "Led cross-functional teams and owned delivery from planning to execution.",
@@ -28,17 +59,36 @@ export default function FocusAreas() {
   ];
 
   return (
-    <section className="py-16 md:py-20 border-y border-gray-200">
-      <div className="max-w-6xl mx-auto px-6 md:px-8">
-        <span className="text-xs font-medium text-foreground-muted uppercase tracking-wider">
+    <section
+      ref={sectionRef}
+      className="home-section border-y border-gray-200"
+    >
+      <div className="home-section-inner">
+        <span className="scroll-reveal home-eyebrow" data-reveal>
           Execution proof
         </span>
-        <h2 className="mt-2 text-2xl font-semibold text-foreground">
-          Real operating work, not sample casework
+        <h2 className="scroll-reveal home-heading" data-reveal>
+          Real operating work, measurable outcomes
         </h2>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {proofCards.map((card) => (
-            <article key={card.title} className="border border-gray-200 bg-white p-6">
+        <div ref={gridRef} className="home-grid-cards connector-grid">
+          {proofCards.map((card, i) => (
+            <article
+              key={card.title}
+              ref={(el) => { cardRefs.current[i] = el; }}
+              className={`scroll-reveal home-surface-card connector-card ${
+                hoveredIndex !== null && hoveredIndex !== i
+                  ? "connector-card--dimmed"
+                  : ""
+              } ${
+                hoveredIndex === i ? "connector-card--active" : ""
+              }`}
+              data-reveal
+              onMouseEnter={() => setHoveredIndex(i)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              onFocus={() => setHoveredIndex(i)}
+              onBlur={() => setHoveredIndex(null)}
+              tabIndex={0}
+            >
               <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">
                 {card.title}
               </h3>
@@ -47,10 +97,17 @@ export default function FocusAreas() {
               </p>
             </article>
           ))}
+          <ConnectorLines
+            gridRef={gridRef}
+            cardRefs={cardRefs}
+            hoveredIndex={hoveredIndex}
+            revealed={revealed}
+          />
         </div>
         <Link
           href="/resume"
-          className="mt-8 inline-block text-accent font-medium border-b border-accent hover:border-accent/70 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+          className="scroll-reveal home-link-inline mt-8 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+          data-reveal
         >
           See full execution record
         </Link>

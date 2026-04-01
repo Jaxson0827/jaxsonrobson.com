@@ -18,7 +18,7 @@ export default function Home() {
     <>
       <PersonJsonLd
         name={heroContent.name}
-        jobTitle="Emerging operations leader"
+        jobTitle="Operations and Strategy Professional"
         description={heroContent.positioningStatement}
         url={siteUrl}
         sameAs={[contactDetails.linkedIn]}

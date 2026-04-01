@@ -17,7 +17,8 @@ export default function Footer() {
           <div className="flex gap-6">
             <a
               href={`mailto:${contactDetails.email}`}
-              className="hover:text-accent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 rounded"
+              className="hover:text-accent transition-colors rounded focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+              style={{ transitionDuration: "var(--home-motion-fast, 180ms)" }}
             >
               Email
             </a>
@@ -25,7 +26,8 @@ export default function Footer() {
               href={contactDetails.linkedIn}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-accent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 rounded"
+              className="hover:text-accent transition-colors rounded focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+              style={{ transitionDuration: "var(--home-motion-fast, 180ms)" }}
             >
               LinkedIn
             </a>

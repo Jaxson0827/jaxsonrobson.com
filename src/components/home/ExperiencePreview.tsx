@@ -1,27 +1,30 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
 import { experience } from "@/content/resume";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const previewCount = 2;
 
 export default function ExperiencePreview() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useScrollReveal(sectionRef);
+
   const featured = experience.slice(0, previewCount);
 
   return (
-    <section className="py-16 md:py-20 border-t border-gray-200">
-      <div className="max-w-6xl mx-auto px-6 md:px-8">
-        <span className="text-xs font-medium text-foreground-muted uppercase tracking-wider">
-          Experience
-        </span>
-        <h2 className="mt-2 text-2xl font-semibold text-foreground">
-          Execution record
-        </h2>
-        <p className="mt-3 text-foreground/70 max-w-2xl">
-          Roles where I built systems, improved workflows, and led execution across
-          teams.
+    <section ref={sectionRef} className="home-section home-section-bordered">
+      <div className="home-section-inner">
+        <span className="scroll-reveal home-eyebrow" data-reveal>Experience</span>
+        <h2 className="scroll-reveal home-heading" data-reveal>Where this played out</h2>
+        <p className="scroll-reveal home-copy" data-reveal>
+          Systems built, workflows improved, and teams coordinated — across
+          consulting, operations, and cross-functional delivery.
         </p>
         <div className="mt-10 space-y-8">
           {featured.map((entry) => (
-            <div key={`${entry.role}-${entry.company}`}>
+            <div key={`${entry.role}-${entry.company}`} className="scroll-reveal" data-reveal>
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                 <div>
                   <h3 className="font-semibold text-foreground">{entry.role}</h3>
@@ -43,7 +46,8 @@ export default function ExperiencePreview() {
         </div>
         <Link
           href="/resume"
-          className="mt-8 inline-flex items-center justify-center px-8 py-3.5 bg-accent text-white text-sm font-medium border border-accent hover:bg-accent/90 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+          className="scroll-reveal home-cta-primary mt-8 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+          data-reveal
         >
           View full resume
         </Link>

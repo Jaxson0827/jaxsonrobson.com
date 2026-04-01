@@ -27,7 +27,8 @@ export default function Header() {
     <header className="sticky top-0 z-50 backdrop-blur-md bg-white/90 border-b border-gray-200">
       <a
         href="#main-content"
-        className="absolute -top-20 left-6 z-[60] px-4 py-2 bg-accent text-white text-sm font-medium transition-[top] duration-200 focus:top-4 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+        className="absolute -top-20 left-6 z-[60] px-4 py-2 bg-accent text-white text-sm font-medium transition-[top] focus:top-4 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+        style={{ transitionDuration: "var(--home-motion-fast, 180ms)" }}
       >
         Skip to main content
       </a>
@@ -38,7 +39,8 @@ export default function Header() {
         >
           <Link
             href="/"
-            className="font-medium text-foreground hover:text-accent transition-colors duration-200"
+            className="font-medium text-foreground hover:text-accent transition-colors"
+            style={{ transitionDuration: "var(--home-motion-fast, 180ms)" }}
           >
             Jaxson Robson
           </Link>
@@ -52,13 +54,25 @@ export default function Header() {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-sm transition-colors duration-200 hover:text-accent ${
+                  className={`relative text-sm pb-0.5 transition-colors hover:text-accent ${
                     active
                       ? "text-accent font-medium"
                       : "text-foreground/80"
                   }`}
+                  style={{ transitionDuration: "var(--home-motion-fast, 180ms)" }}
                 >
                   {item.label}
+                  <span
+                    className={`absolute bottom-0 left-0 h-[2px] bg-accent transition-transform origin-left ${
+                      active ? "scale-x-100" : "scale-x-0"
+                    }`}
+                    style={{
+                      width: "100%",
+                      transitionDuration: "var(--home-motion-medium, 280ms)",
+                      transitionTimingFunction: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+                    }}
+                    aria-hidden
+                  />
                 </Link>
                 </li>
               );
@@ -69,7 +83,8 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 -mr-2 text-foreground hover:text-accent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 rounded"
+            className="md:hidden p-2 -mr-2 text-foreground hover:text-accent transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 rounded"
+            style={{ transitionDuration: "var(--home-motion-fast, 180ms)" }}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav"
           >
@@ -105,9 +120,11 @@ export default function Header() {
         {/* Mobile nav dropdown */}
         <div
           id="mobile-nav"
-          className={`md:hidden overflow-hidden transition-all duration-200 ease-out ${
+          aria-hidden={!mobileMenuOpen}
+          className={`md:hidden overflow-hidden transition-all ease-out ${
             mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
+          style={{ transitionDuration: "var(--home-motion-medium, 280ms)" }}
         >
           <ul className="py-4 border-t border-gray-200 space-y-1">
             {navItems.map((item) => {
@@ -118,11 +135,13 @@ export default function Header() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`block py-3 px-2 text-sm transition-colors duration-200 rounded ${
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  className={`block py-3 px-2 text-sm transition-colors rounded ${
                     active
                       ? "text-accent font-medium bg-accent/5"
                       : "text-foreground/80 hover:text-accent hover:bg-gray-50"
                   }`}
+                  style={{ transitionDuration: "var(--home-motion-fast, 180ms)" }}
                 >
                   {item.label}
                 </Link>
