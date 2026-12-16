@@ -1,20 +1,27 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { nameArt } from "@/content/nameArt";
 import { profile } from "@/content/profile";
 
-export const alt = `${profile.name} — ${profile.headline}`;
+export const alt = `${profile.name}. ${profile.intro}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const ART_WIDTH = 620;
+const ART_HEIGHT = Math.round((ART_WIDTH * nameArt.height) / nameArt.width);
 
 // Rendered at build time: the link preview shown when the site is shared
 // on LinkedIn, iMessage, Slack, etc.
 export default async function Image() {
-  const photo = profile.photoUrl
-    ? `data:image/jpeg;base64,${(
-        await readFile(join(process.cwd(), "public", profile.photoUrl))
-      ).toString("base64")}`
-    : null;
+  const photo = (
+    await readFile(join(process.cwd(), "public", profile.photoUrl))
+  ).toString("base64");
+  const archivo = await readFile(
+    join(process.cwd(), "src/assets/Archivo-Medium.ttf")
+  );
+
+  const art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${nameArt.width} ${nameArt.height}" width="${ART_WIDTH}" height="${ART_HEIGHT}"><path fill="#E6ECFA" d="${nameArt.letters.join("")}"/></svg>`;
 
   return new ImageResponse(
     (
@@ -24,36 +31,28 @@ export default async function Image() {
           width: "100%",
           display: "flex",
           alignItems: "center",
-          gap: 64,
-          padding: "0 96px",
-          backgroundColor: "#ffffff",
-          borderLeft: "24px solid #1E3A5F",
-          fontFamily: "system-ui, sans-serif",
+          justifyContent: "space-between",
+          padding: "0 80px",
+          backgroundColor: "#262E87",
+          fontFamily: "Archivo",
         }}
       >
-        {photo && (
-          // eslint-disable-next-line @next/next/no-img-element
+        <div style={{ display: "flex", flexDirection: "column", width: ART_WIDTH }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={photo}
+            src={`data:image/svg+xml;base64,${Buffer.from(art).toString("base64")}`}
             alt=""
-            width={300}
-            height={300}
-            style={{ borderRadius: 9999, border: "6px solid #E5E7EB" }}
+            width={ART_WIDTH}
+            height={ART_HEIGHT}
           />
-        )}
-        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ fontSize: 72, fontWeight: 600, color: "#111827" }}>
-            {profile.name}
-          </div>
-          <div style={{ fontSize: 32, lineHeight: 1.3, color: "#374151", marginTop: 16 }}>
-            {profile.headline}
-          </div>
-          <div style={{ fontSize: 26, color: "#6B7280", marginTop: 12 }}>
-            {`${profile.location} · ${profile.website}`}
+          <div style={{ fontSize: 34, lineHeight: 1.35, color: "#FFFFFF", marginTop: 44 }}>
+            {profile.intro}
           </div>
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`data:image/jpeg;base64,${photo}`} alt="" width={340} height={340} />
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Archivo", data: archivo, weight: 500 }] }
   );
 }

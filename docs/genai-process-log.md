@@ -12,6 +12,7 @@ on the site with AI.
 | **Google Drive connector** (inside Claude) | Found my most recent real resume so the site uses true information |
 | **Notion connector** (inside Claude) | Checked for career notes (nothing relevant found) |
 | **Playwright** (headless browser, run by Claude) | Screenshotted the site on desktop and iPhone and tested the download button |
+| **Claude** (the app, session 2) | Checked the handoff against the live site and my real history, moved the work to the right repo, rewrote the content, redesigned the site |
 | **Next.js, Tailwind CSS, @react-pdf/renderer** | The site framework, styling, and PDF generator Claude chose and configured |
 
 ## Session 1: cut the site down to real content and add a resume download
@@ -68,6 +69,78 @@ on the site with AI.
 - This file, plus the git history (`git log`): the "before" commit vs. the rebuild.
 - The pull request on GitHub, which links to the full Claude Code session transcript.
 - Before/after screenshots of the site and the generated PDF.
+
+### Later in session 1
+
+- I uploaded a headshot. Claude Code cropped it, stripped the metadata, and added it.
+- I found out that Claude Code had no memory of my other Claude chats. It didn't know my
+  job, my projects, or my newer resume, so it drafted my current role from what it could
+  find in connected tools and marked it as unconfirmed.
+- I changed the goal of the site: position it for venture capital internships.
+- I had Claude Code write a handoff document so another session could take over.
+
+## Session 2: check the handoff, fix the facts, and redesign
+
+**Tool:** Claude (the app), which can use my past chats, saved memory, calendar, a web
+browser, and GitHub.
+
+**My prompts:**
+
+> i am trying to create a personal website for this IS final. i didnt realize that claude
+> code had no memory of who i am or what i do so it was just completely missing context but
+> it started working on it. i need you to look at the site and tell me exactly what we need
+> to do to make it professional and complete. [...] this is the summary that the lacking
+> context claude code session gave me to hand off to you but take its content with a grain
+> of salt
+
+> youre right i double checked with the claude code session [...] i want to take the
+> recommended option it gave
+
+> make the email [my Gmail] [...] i don't think we need to worry about an AI ask about me
+> chat, i think the key is that AI is used to create the project not just be apart of the
+> product
+
+### What the AI did, step by step
+
+1. **Checked the handoff instead of trusting it.** It compared every claim with the live
+   site, the code, and what it already knew about me. Several were wrong:
+   - **The wrong repo.** The rebuild was in `personal-site`, but the live site matched
+     `jaxsonrobson.com`. Claude proved it by finding sentences on the live site that exist in
+     only one of the two. Merging the first pull request would have changed nothing.
+   - **A dead email address.** The site's contact address had no mail records, so any
+     message sent to it would have been lost.
+   - **The wrong facts about me.** Job title, start date, degree, and city all disagreed with
+     my current resume.
+   - **An empty project.** One of the suggested "strong candidates" was an empty repo.
+2. **Moved the work with its history.** Both repos started from the same first commit, so it
+   merged the rebuild and kept every earlier commit.
+3. **Rewrote the content** from my current resume, and left out my employer's figures,
+   suppliers, and pending deals because the site is public.
+4. **Added a projects section.** It opened each live site, checked what it does, and took the
+   screenshots itself.
+5. **Redesigned the site.** The hero comes from my actual industry: fabricators paint steel
+   with blue layout fluid and scribe lines into it before cutting. The background is that
+   blue, and my name is scribed, traced, and "cut" when the page loads.
+6. **Tested it and fixed its own mistakes.** The resume ran one line onto a second page, and a
+   screenshot had a clipped caption. It also found that links shared on LinkedIn would have
+   previewed badly, because the site didn't know its own address, and fixed that in code.
+
+### What I decided or rejected
+
+- I took the AI's handoff "with a grain of salt" and asked a second AI to check the first.
+- I rejected its idea of adding an AI chatbot to the site. AI was essential to making this,
+  and that doesn't mean visitors need a chatbot.
+- I cut a retired project it wanted to feature.
+- I chose which email to publish and which repo to keep.
+
+### Challenges and lessons (good material for the video)
+
+- **Context matters more than the prompt.** The same kind of AI produced generic bullets
+  without context and accurate ones with it.
+- **A confident summary can still be wrong.** The handoff labeled facts "confirmed" that
+  conflicted with my own resume.
+- **Tests passing doesn't mean the job is done.** Session 1's build and tests all passed, in a
+  repo that wasn't connected to the live site.
 
 ## Session template (copy for each new session)
 

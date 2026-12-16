@@ -8,7 +8,7 @@ const retiredRoutes = [
   { source: "/contact", destination: "/#contact" },
   { source: "/about", destination: "/" },
   { source: "/strategy/:path*", destination: "/" },
-  { source: "/projects/:path*", destination: "/" },
+  { source: "/projects", destination: "/#projects" },
   { source: "/intellectual-capital/:path*", destination: "/" },
   { source: "/writing/:path*", destination: "/" },
   { source: "/reading", destination: "/" },

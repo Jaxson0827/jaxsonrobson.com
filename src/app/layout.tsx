@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
-import { Source_Sans_3 } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getSiteUrl } from "@/lib/site";
 import { profile } from "@/content/profile";
 
-const sourceSans = Source_Sans_3({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-sans",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
 const siteUrl = getSiteUrl();
 
-const description = `${profile.name} — ${profile.headline}. Experience in customer engagement, sales, and team leadership. Download my resume or get in touch.`;
+const title = `${profile.name}, ${profile.jobTitle} and software builder`;
+const { description } = profile;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${profile.name} — ${profile.headline}`,
+  title,
   description,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   alternates: { canonical: siteUrl },
   openGraph: {
-    title: profile.name,
+    title,
     description,
     url: siteUrl,
     siteName: profile.name,
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: profile.name,
+    title,
     description,
   },
   robots: { index: true, follow: true },
@@ -44,10 +46,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={sourceSans.variable}>
-      <body className="min-h-screen bg-background text-foreground antialiased font-sans">
+    <html lang="en" className={archivo.variable}>
+      <body className="min-h-screen bg-white font-sans text-ink antialiased">
         <Header />
-        <main id="main-content" className="mx-auto max-w-3xl px-6" tabIndex={-1}>
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
           {children}
         </main>
         <Footer />

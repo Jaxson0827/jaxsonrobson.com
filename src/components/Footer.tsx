@@ -2,27 +2,32 @@ import { profile } from "@/content/profile";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-gray-200">
-      <div className="mx-auto flex max-w-3xl flex-col gap-2 px-6 py-10 text-sm text-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} {profile.name} · {profile.location}
-        </p>
-        <div className="flex gap-6">
+    <footer id="contact" className="scroll-mt-0 bg-layout text-scribe">
+      <div className="page-width py-20 md:py-28">
+        <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
+          Get in touch
+        </h2>
+        <p className="mt-8">
           <a
             href={`mailto:${profile.email}`}
-            className="transition-colors duration-200 hover:text-accent"
+            className="break-words text-[clamp(1.25rem,5.4vw,2.75rem)] font-medium leading-tight text-white underline decoration-scribe/40 decoration-2 underline-offset-[0.22em] transition-colors hover:decoration-white"
           >
-            Email
+            {profile.email}
           </a>
+        </p>
+        <p className="mt-8 text-lg">
           <a
             href={profile.linkedIn}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors duration-200 hover:text-accent"
+            className="inline-flex min-h-11 items-center font-medium underline decoration-scribe/40 decoration-2 underline-offset-4 transition-colors hover:decoration-white"
           >
             LinkedIn
           </a>
-        </div>
+        </p>
+        <p className="mt-16 text-sm text-scribe/75">
+          © {new Date().getFullYear()} {profile.name}, {profile.location}
+        </p>
       </div>
     </footer>
   );

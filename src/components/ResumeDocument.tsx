@@ -7,45 +7,44 @@ import {
   View,
 } from "@react-pdf/renderer";
 import {
-  courses,
+  dateRange,
   education,
   experience,
   profile,
+  projects,
   skills,
 } from "@/content/profile";
 
 // Built-in Helvetica keeps the PDF small and readable by applicant
 // tracking systems (no custom font files to embed or fetch).
-const ACCENT = "#1E3A5F";
-const TEXT = "#111827";
-const MUTED = "#4B5563";
+const ACCENT = "#262E87";
+const TEXT = "#171B2E";
+const MUTED = "#4A5166";
 
 const styles = StyleSheet.create({
   page: {
     paddingVertical: 36,
-    paddingHorizontal: 48,
+    paddingHorizontal: 50,
     fontFamily: "Helvetica",
     fontSize: 10,
     lineHeight: 1.4,
     color: TEXT,
   },
   name: { fontSize: 22, lineHeight: 1.15, fontFamily: "Helvetica-Bold", color: TEXT },
-  headline: { fontSize: 11, color: MUTED, marginTop: 2 },
   contact: { flexDirection: "row", flexWrap: "wrap", marginTop: 6, color: MUTED },
   contactLink: { color: ACCENT, textDecoration: "none" },
   summary: { marginTop: 10, color: TEXT },
-  section: { marginTop: 12 },
+  section: { marginTop: 11 },
   sectionTitle: {
-    fontSize: 9,
+    fontSize: 12,
     fontFamily: "Helvetica-Bold",
     color: ACCENT,
-    textTransform: "uppercase",
     paddingBottom: 3,
-    marginBottom: 6,
+    marginBottom: 7,
     borderBottomWidth: 0.75,
-    borderBottomColor: "#D1D5DB",
+    borderBottomColor: "#C9CFDD",
   },
-  entry: { marginBottom: 6 },
+  entry: { marginBottom: 7 },
   entryHeader: { flexDirection: "row", justifyContent: "space-between" },
   entryTitle: { fontFamily: "Helvetica-Bold" },
   entryMeta: { color: MUTED },
@@ -68,13 +67,12 @@ function Separator() {
 export default function ResumeDocument() {
   return (
     <Document
-      title={`${profile.name} — Resume`}
+      title={`${profile.name} Resume`}
       author={profile.name}
       subject="Resume"
     >
       <Page size="LETTER" style={styles.page}>
         <Text style={styles.name}>{profile.name}</Text>
-        <Text style={styles.headline}>{profile.headline}</Text>
         <View style={styles.contact}>
           <Text>{profile.location}</Text>
           <Separator />
@@ -91,7 +89,7 @@ export default function ResumeDocument() {
           </Link>
         </View>
 
-        <Text style={styles.summary}>{profile.summary}</Text>
+        <Text style={styles.summary}>{profile.resumeSummary}</Text>
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Experience</Text>
@@ -99,9 +97,7 @@ export default function ResumeDocument() {
             <View key={`${role.title}-${role.organization}`} style={styles.entry} wrap={false}>
               <View style={styles.entryHeader}>
                 <Text style={styles.entryTitle}>{role.title}</Text>
-                <Text style={styles.entryMeta}>
-                  {role.start} – {role.end}
-                </Text>
+                <Text style={styles.entryMeta}>{dateRange(role)}</Text>
               </View>
               <Text style={styles.entryMeta}>
                 {role.organization}
@@ -118,6 +114,21 @@ export default function ResumeDocument() {
         </View>
 
         <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Projects</Text>
+          {projects.map((project) => (
+            <View key={project.name} style={styles.entry} wrap={false}>
+              <View style={styles.entryHeader}>
+                <Text style={styles.entryTitle}>{project.name}</Text>
+                <Link src={project.url} style={styles.contactLink}>
+                  {displayUrl(project.url)}
+                </Link>
+              </View>
+              <Text>{project.resumeLine}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.section}>
           <Text style={styles.sectionTitle}>Education</Text>
           {education.map((entry) => (
             <View key={entry.school} style={styles.entry}>
@@ -128,15 +139,9 @@ export default function ResumeDocument() {
               <Text style={styles.entryMeta}>
                 {entry.credential}, {entry.location}
               </Text>
-            </View>
-          ))}
-          {courses.map((course) => (
-            <View key={course.name} style={styles.entry}>
-              <View style={styles.entryHeader}>
-                <Text style={styles.entryTitle}>{course.name}</Text>
-                <Text style={styles.entryMeta}>{course.date}</Text>
-              </View>
-              <Text style={styles.entryMeta}>{course.provider}</Text>
+              <Text style={{ marginTop: 2 }}>
+                Coursework: {entry.coursework.join(", ")}
+              </Text>
             </View>
           ))}
         </View>
