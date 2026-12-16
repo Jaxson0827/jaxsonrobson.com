@@ -30,28 +30,40 @@ export type Course = {
 
 export const profile = {
   name: "Jaxson Robson",
-  headline: "Entrepreneurial Management student at BYU",
+  headline: "Operations & Estimating at Yeti Welding",
   location: "Provo, Utah",
   email: "contact@jaxsonrobson.com",
-  linkedIn: "https://www.linkedin.com/in/jaxsonrobson/",
+  linkedIn: "https://www.linkedin.com/in/jaxsonrobson",
   website: "jaxsonrobson.com",
-  photoUrl: null as string | null,
+  photoUrl: "/headshot.jpg" as string | null,
   summary:
-    "I study Entrepreneurial Management at Brigham Young University and work in customer engagement, where I've been recognized among the top ten callers on the floor. Before college, I spent two years as a full-time missionary across Nevada, Arizona, and California, training and leading teams and running meetings for groups of up to 150 people. I'm looking for roles where clear communication, coaching, and follow-through make a difference.",
+    "I work in operations and estimating at Yeti Welding, a metal fabrication shop, where I turn project requests into material breakdowns, cost estimates, and customer proposals and keep jobs organized from quote to delivery. I'm also studying Entrepreneurial Management at Brigham Young University. Before that, I worked in customer engagement and spent two years as a full-time missionary, training and leading teams across Nevada, Arizona, and California.",
   pdfFileName: "Jaxson-Robson-Resume.pdf",
 } as const;
 
 export const experience: Role[] = [
   {
+    // TODO(Jaxson): confirm job title, start month, and bullets — drafted from
+    // JobTread and Drive activity until the updated resume is available.
+    title: "Operations & Estimating",
+    organization: "Yeti Welding",
+    start: "Apr 2025",
+    end: "Present",
+    bullets: [
+      "Prepare material breakdowns, cost estimates, and customer proposals for custom metal fabrication projects.",
+      "Manage jobs, documents, and project records in JobTread, the shop's project-management system.",
+      "Coordinate between customers and the shop floor to keep projects moving from quote to delivery.",
+    ],
+  },
+  {
     title: "Customer Engagement Specialist",
     organization: "Engagex Insurance Marketing",
     location: "Provo, UT",
     start: "Jan 2025",
-    end: "Present",
+    end: "Apr 2025",
     bullets: [
       "Recognized among the top ten performing callers on the floor, consistently exceeding performance metrics and call-volume targets.",
-      "Work with teammates and management on strategies to improve customer engagement and the sales process.",
-      "Build rapport quickly with prospective customers through clear, persuasive communication.",
+      "Worked with teammates and management on strategies to improve customer engagement and the sales process.",
     ],
   },
   {
@@ -73,8 +85,7 @@ export const experience: Role[] = [
     start: "Apr 2022",
     end: "Aug 2022",
     bullets: [
-      "Processed cash, card, and digital payments accurately and kept a balanced register.",
-      "Promoted loyalty programs and resolved customer questions and complaints professionally.",
+      "Processed payments accurately, promoted loyalty programs, and resolved customer questions and complaints.",
     ],
   },
   {
@@ -107,10 +118,17 @@ export const courses: Course[] = [
 
 export const skills: { group: string; items: string[] }[] = [
   {
+    group: "Operations",
+    items: [
+      "Estimating & material breakdowns",
+      "Customer proposals",
+      "Job & project tracking",
+    ],
+  },
+  {
     group: "Customer & sales",
     items: [
       "Customer engagement",
-      "Lead generation & prospecting",
       "Needs assessment & active listening",
       "Relationship management",
     ],
@@ -126,6 +144,6 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Tools",
-    items: ["Generative AI (Claude, Claude Code)", "Performance tracking"],
+    items: ["JobTread", "Google Sheets", "Generative AI (Claude, Claude Code)"],
   },
 ];

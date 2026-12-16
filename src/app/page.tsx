@@ -36,19 +36,20 @@ export default function Home() {
         description={profile.summary}
         url={getSiteUrl()}
         sameAs={[profile.linkedIn]}
-        image={profile.photoUrl}
+        image={profile.photoUrl ? `${getSiteUrl()}${profile.photoUrl}` : null}
       />
 
       {/* Intro */}
-      <section className="pb-14 pt-16 md:pb-16 md:pt-24">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
+      <section className="pb-14 pt-10 sm:pt-16 md:pb-16 md:pt-24">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
           {profile.photoUrl && (
             <Image
               src={profile.photoUrl}
               alt={`${profile.name} headshot`}
-              width={128}
-              height={128}
-              className="h-28 w-28 shrink-0 rounded-full object-cover md:h-32 md:w-32"
+              width={320}
+              height={320}
+              sizes="(min-width: 768px) 160px, (min-width: 640px) 128px, 96px"
+              className="h-24 w-24 shrink-0 rounded-full border border-gray-200 object-cover sm:h-32 sm:w-32 md:h-40 md:w-40"
               priority
             />
           )}
@@ -135,7 +136,7 @@ export default function Home() {
       </Section>
 
       <Section id="skills" title="Skills">
-        <dl className="grid gap-6 sm:grid-cols-3">
+        <dl className="grid gap-8 sm:grid-cols-2">
           {skills.map((group) => (
             <div key={group.group}>
               <dt className="font-semibold text-foreground">{group.group}</dt>
