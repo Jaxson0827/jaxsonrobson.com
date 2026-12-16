@@ -38,7 +38,6 @@ export default async function Image() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", width: ART_WIDTH }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`data:image/svg+xml;base64,${Buffer.from(art).toString("base64")}`}
             alt=""
@@ -49,7 +48,6 @@ export default async function Image() {
             {profile.intro}
           </div>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`data:image/jpeg;base64,${photo}`} alt="" width={340} height={340} />
       </div>
     ),

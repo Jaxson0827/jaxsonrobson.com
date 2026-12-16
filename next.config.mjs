@@ -15,10 +15,8 @@ const retiredRoutes = [
 ];
 
 const nextConfig = {
-  experimental: {
-    // @react-pdf/renderer must run as a plain Node package, not bundled.
-    serverComponentsExternalPackages: ["@react-pdf/renderer"],
-  },
+  // @react-pdf/renderer must run as a plain Node package, not bundled.
+  serverExternalPackages: ["@react-pdf/renderer"],
   async redirects() {
     return retiredRoutes.map((route) => ({ ...route, permanent: false }));
   },

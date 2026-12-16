@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/content/profile";
 
 const navItems = [
@@ -27,9 +28,9 @@ export default function Header() {
         <ul className="grid grid-cols-[auto_auto] gap-x-5 sm:flex sm:gap-8">
           {navItems.map((item) => (
             <li key={item.href}>
-              <a href={item.href} className={linkStyle}>
+              <Link href={item.href} className={linkStyle}>
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
