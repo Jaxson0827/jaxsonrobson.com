@@ -1,4 +1,4 @@
-import ResumeDownloadLink from "@/components/ResumeDownloadLink";
+import { profile } from "@/content/profile";
 
 const navItems = [
   { label: "Projects", href: "/#projects" },
@@ -32,7 +32,14 @@ export default function Header() {
             </li>
           ))}
         </ul>
-        <ResumeDownloadLink className={`${linkStyle} !hidden sm:!inline-flex`} />
+        <a
+          href={profile.linkedIn}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden min-h-11 items-center border border-scribe/50 px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-layout-deep sm:inline-flex"
+        >
+          Connect on LinkedIn
+        </a>
       </nav>
     </header>
   );
