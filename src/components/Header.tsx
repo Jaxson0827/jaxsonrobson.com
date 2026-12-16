@@ -20,10 +20,11 @@ export default function Header() {
         Skip to main content
       </a>
       <nav
-        className="page-width flex items-center justify-between py-4 md:py-6"
+        className="page-width flex items-start justify-between gap-3 py-4 sm:items-center md:py-6"
         aria-label="Main navigation"
       >
-        <ul className="flex w-full justify-between sm:w-auto sm:gap-8">
+        {/* Two by two on phones, so all four links fit beside the LinkedIn button. */}
+        <ul className="grid grid-cols-[auto_auto] gap-x-5 sm:flex sm:gap-8">
           {navItems.map((item) => (
             <li key={item.href}>
               <a href={item.href} className={linkStyle}>
@@ -36,9 +37,9 @@ export default function Header() {
           href={profile.linkedIn}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden min-h-11 items-center border border-scribe/50 px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-layout-deep sm:inline-flex"
+          className="inline-flex min-h-11 shrink-0 items-center border border-scribe/50 px-3 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-layout-deep sm:px-4"
         >
-          Connect on LinkedIn
+          <span className="hidden sm:inline">Connect on&nbsp;</span>LinkedIn
         </a>
       </nav>
     </header>
