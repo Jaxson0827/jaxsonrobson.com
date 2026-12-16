@@ -67,7 +67,9 @@ on the site with AI.
 ### Evidence to show in the video
 
 - This file, plus the git history (`git log`): the "before" commit vs. the rebuild.
-- The pull request on GitHub, which links to the full Claude Code session transcript.
+- The pull request on GitHub, which links to the Claude Code session. It is in the older
+  `personal-site` repo, not this one: https://github.com/Jaxson0827/personal-site/pull/1.
+  Session 2 moved its commits here.
 - Before/after screenshots of the site and the generated PDF.
 
 ### Later in session 1
@@ -124,6 +126,14 @@ browser, and GitHub.
 6. **Tested it and fixed its own mistakes.** The resume ran one line onto a second page, and a
    screenshot had a clipped caption. It also found that links shared on LinkedIn would have
    previewed badly, because the site didn't know its own address, and fixed that in code.
+
+### Later in session 2
+
+- **Header link (`c40fd5e`).** The resume link in the top right became a "Connect on LinkedIn"
+  button. The resume download stayed where it was, as the main button under the intro.
+- **Header on phones (`40d2d4b`).** The first version of that button was hidden on phones. It now
+  shows there too, shortened to "LinkedIn", and the four page links sit two by two so they all fit
+  beside it.
 
 ### What I decided or rejected
 
