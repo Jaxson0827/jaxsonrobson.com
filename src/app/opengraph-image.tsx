@@ -1,8 +1,7 @@
 import { ImageResponse } from "next/og";
+import { profile } from "@/content/profile";
 
-export const runtime = "edge";
-
-export const alt = "Jaxson Robson — Strategy-focused business leader";
+export const alt = `${profile.name} — ${profile.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,35 +14,22 @@ export default async function Image() {
           width: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
           justifyContent: "center",
+          padding: "0 96px",
           backgroundColor: "#ffffff",
+          borderLeft: "24px solid #1E3A5F",
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <h1
-          style={{
-            fontSize: 64,
-            fontWeight: 600,
-            color: "#111827",
-            margin: 0,
-          }}
-        >
-          Jaxson Robson
-        </h1>
-        <p
-          style={{
-            fontSize: 28,
-            color: "#374151",
-            marginTop: 16,
-            maxWidth: 800,
-            textAlign: "center",
-            lineHeight: 1.4,
-          }}
-        >
-          Strategy-focused business leader developing expertise in corporate
-          growth, operations, and competitive advantage.
-        </p>
+        <div style={{ fontSize: 72, fontWeight: 600, color: "#111827" }}>
+          {profile.name}
+        </div>
+        <div style={{ fontSize: 34, color: "#374151", marginTop: 20 }}>
+          {profile.headline}
+        </div>
+        <div style={{ fontSize: 26, color: "#6B7280", marginTop: 12 }}>
+          {`${profile.location} · ${profile.website}`}
+        </div>
       </div>
     ),
     { ...size }
