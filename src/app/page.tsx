@@ -40,13 +40,6 @@ export default function Home() {
               </span>
             ))}
           </h1>
-          <div
-            aria-hidden
-            className="fade-late absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-smoke"
-          >
-            <span className="label text-[0.6875rem]">Scroll</span>
-            <span className="scroll-cue-line relative block h-12 w-px bg-ink/15" />
-          </div>
         </div>
       </section>
 
