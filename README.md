@@ -41,4 +41,6 @@ No environment variables are needed. `NEXT_PUBLIC_SITE_URL` can override the sit
 
 The design follows the system of ollivere.co: Lora and Lato (both under the SIL Open Font
 License), cream `#F7F7EF`, and near-black `#252222`. Motion respects the visitor's
-reduced-motion setting.
+reduced-motion setting. The favicon is a "J" from Fraunces Black (also SIL Open Font
+License) in rust `#C4471B`, in `src/app/icon.svg`, with `favicon.ico` and `apple-icon.png`
+copies for older browsers and phone home screens.
