@@ -13,7 +13,9 @@ on the site with AI.
 | **Notion connector** (inside Claude) | Checked for career notes (nothing relevant found) |
 | **Playwright** (headless browser, run by Claude) | Screenshotted the site on desktop and iPhone and tested the download button |
 | **Claude** (the app, session 2) | Checked the handoff against the live site and my real history, moved the work to the right repo, rewrote the content, redesigned the site |
-| **Next.js, Tailwind CSS, @react-pdf/renderer** | The site framework, styling, and PDF generator Claude chose and configured |
+| **Claude** (the app, session 3) | Reviewed the site, upgraded Next.js, studied ollivere.co, and rebuilt the design in its style |
+| **Next.js, Tailwind CSS, @react-pdf/renderer** | The site framework, styling, and PDF generator Claude chose and configured (the PDF generator was removed in session 3) |
+| **GSAP and Lenis** | Scroll animation and smooth-scrolling libraries added in session 3 |
 
 ## Session 1: cut the site down to real content and add a resume download
 
@@ -151,6 +153,53 @@ browser, and GitHub.
   conflicted with my own resume.
 - **Tests passing doesn't mean the job is done.** Session 1's build and tests all passed, in a
   repo that wasn't connected to the live site.
+
+## Session 3: outside review, security upgrade, and a redesign modeled on ollivere.co
+
+**Tool:** Claude (the app).
+
+**My prompts, in order:**
+
+> look at jaxsonrobson.com and look at the repo in github. i made it for this assignment.
+> what do you think of it objectively?
+
+> how can we make the website itself visually stunning? think https://ollivere.co/
+
+> my past job experience is not correct and shouldnt be on the website. The emphasis is on
+> my creativity and entrepreneurship. visually stunning does not mean scribed and blue.
+> what css html brand color scheme package does https://ollivere.co/ use? just use that
+
+### What the AI did, step by step
+
+1. **Reviewed the site** against the assignment: the live site, the code, the resume PDF,
+   and the sites it links to.
+2. **Cleaned up the repo** and **upgraded Next.js from 14 to 16** (and React 18 to 19)
+   because the old version had critical security advisories. Old and new versions were
+   screenshotted side by side and matched pixel for pixel before it went live.
+3. **Studied ollivere.co.** It scrolled the site frame by frame and measured it. It isn't
+   built from a package: it's a custom Webflow site. Its look comes from two free Google
+   fonts (Lora and Lato), a warm cream (#F7F7EF) and near-black (#252222), very large
+   centered statements, and scroll-driven scenes where the page color changes between
+   sections.
+4. **Rebuilt the site in that system** with its own words, layout code, and images (no
+   copying of Ollivere's illustrations, text, or code):
+   - A two-line bold headline, "Bold Ideas. Actually Built.", that rises into place on load.
+   - The page color shifts between cream and near-black as you scroll from section to section.
+   - Intro text that brightens word by word as you scroll, with project screenshots floating
+     past at different speeds.
+   - Project cards that stack on top of each other on desktop, each sinking back as the next
+     one arrives.
+   - A full-screen menu, and a three-column footer.
+   - Smooth scrolling. People who turn off motion in their settings get a still version.
+5. **Removed all job experience** from the page, search data, and link preview, and took
+   down the resume PDF, which listed the same jobs. Old resume links now go to the home page.
+
+### What I decided or rejected
+
+- I rejected three ideas from the AI: a 3D railing builder, a laser-cutting intro animation,
+  and a "shop drawing" theme. I wanted the site to feel like ollivere.co, not like a steel
+  shop.
+- I removed my job history. The site is about what I've created and started.
 
 ## Session template (copy for each new session)
 

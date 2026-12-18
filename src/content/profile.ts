@@ -1,10 +1,9 @@
 /**
- * Single source of truth for the site AND the downloadable resume PDF.
- * Edit this file and both the homepage and /resume.pdf update on the next build.
+ * Single source of truth for the site's words: the homepage, search results,
+ * and link previews all read from here.
  *
  * Only put facts here that Jaxson has confirmed. This repository is public, so
- * leave out street address, phone number, and anything confidential to
- * Yeti Welding (figures, suppliers, pending deals).
+ * leave out street address, phone number, and anything confidential.
  */
 
 export type Project = {
@@ -13,19 +12,10 @@ export type Project = {
   linkLabel: string;
   image: string;
   imageAlt: string;
+  /** Short labels shown above the description. */
+  tags: string[];
   /** Paragraphs shown on the website. */
   story: string[];
-  /** One line for the resume PDF. */
-  resumeLine: string;
-};
-
-export type Role = {
-  title: string;
-  organization: string;
-  location?: string;
-  start?: string;
-  end: string;
-  bullets: string[];
 };
 
 export type Education = {
@@ -38,24 +28,20 @@ export type Education = {
 
 export const profile = {
   name: "Jaxson Robson",
-  jobTitle: "Office Manager",
-  employer: "Yeti Welding",
   location: "Orem, Utah",
   email: "jaxsonrobson1@gmail.com",
   linkedIn: "https://www.linkedin.com/in/jaxsonrobson",
   website: "jaxsonrobson.com",
   photoUrl: "/headshot.jpg",
-  /** Opening lines of the homepage. */
+  /** The big two-line headline at the top of the page. */
+  tagline: ["Bold Ideas.", "Actually Built."],
+  /** The first paragraph after the headline. */
   intro:
-    "I manage the office at a steel fabrication shop and build software for shops like it.",
-  goal: "I’m looking for a venture capital internship.",
+    "Hi, I’m Jaxson. I’m a business student at BYU who turns ideas into products: software for steel fabricators, an online store for custom steel, and websites that let customers design what they’re buying.",
+  goal: "Next, I want to work alongside founders. I’m looking for a venture capital internship.",
   /** Shown in search results and link previews. */
   description:
-    "Jaxson Robson manages the office at a steel fabrication shop in Utah and builds software for shops like it. See his projects and download his resume.",
-  /** Top of the resume PDF. */
-  resumeSummary:
-    "Office manager at a custom steel fabricator who also builds and launches software for the trade. Experienced in shop financials, supplier cost comparisons, market research, and brand partnerships. BYU student seeking a venture capital internship.",
-  pdfFileName: "Jaxson-Robson-Resume.pdf",
+    "Jaxson Robson is a BYU business student who turns ideas into products. He has launched three paid SketchUp extensions and an online store for custom steel.",
 } as const;
 
 export const projects: Project[] = [
@@ -66,12 +52,11 @@ export const projects: Project[] = [
     image: "/projects/stepup-cad.webp",
     imageAlt:
       "StepUp CAD homepage with the headline “Draw it in SketchUp. Cut it the same day.”",
+    tags: ["Software product", "Three extensions on sale"],
     story: [
       "Shops that draw a railing in SketchUp often have to draw it again in SolidWorks, because SketchUp doesn’t export the STEP files a tube laser needs. The Railworks extension removes the second drawing.",
       "Three extensions are on sale now: Railworks for railings, Stairworks for steel stairs, and ImportTools for opening files SketchUp can’t read.",
     ],
-    resumeLine:
-      "Built and launched three paid SketchUp extensions for steel fabricators: Railworks, Stairworks, and ImportTools.",
   },
   {
     name: "Emblem Steel",
@@ -80,11 +65,10 @@ export const projects: Project[] = [
     image: "/projects/emblem-steel.webp",
     imageAlt:
       "Emblem Steel homepage showing three steel trash receptacles with emblems cut into the sides",
+    tags: ["Online store", "Live design preview", "Instant pricing"],
     story: [
       "An online store for custom steel trash receptacles. Cities, schools, and businesses add a logo, see it cut into the steel in a live preview, and get a price on the spot.",
     ],
-    resumeLine:
-      "Launched an online store for custom steel trash receptacles with a live design preview, instant pricing, and checkout.",
   },
   {
     name: "Yeti Welding",
@@ -93,49 +77,21 @@ export const projects: Project[] = [
     image: "/projects/yeti-welding.webp",
     imageAlt:
       "Yeti Welding’s dumpster gate configurator, with a dimensioned drawing beside the size and finish options",
+    tags: ["Website", "Product configurators", "3D previews"],
     story: [
-      "My employer’s website. Customers size and configure gates, pergolas, steel embeds, and garden boxes themselves, and the drawing or 3D model updates as they go.",
+      "A website for a Utah steel fabricator. Customers size and configure gates, pergolas, steel embeds, and garden boxes themselves, and the drawing or 3D model updates as they go.",
     ],
-    resumeLine:
-      "Built the company website, where customers configure gates, pergolas, and other products with live drawings and 3D previews.",
   },
 ];
 
-export const experience: Role[] = [
-  {
-    title: "Office Manager",
-    organization: "Yeti Welding",
-    location: "Springville, UT",
-    start: "Mar 2025",
-    end: "Present",
-    bullets: [
-      "Built the model behind the shop’s burden and breakeven rates, plus job-level gross-margin reporting.",
-      "Compare the landed cost of steel across suppliers, including freight and fees.",
-      "Research and write the client newsletter on steel-market conditions.",
-      "Support estimating, and reconcile bids against job budgets.",
-      "Pitch and manage partnerships with equipment brands, from first contact through contract review.",
-    ],
-  },
-  {
-    title: "Full-Time Missionary, Team Leader and Trainer",
-    organization: "The Church of Jesus Christ of Latter-day Saints",
-    location: "Nevada, Arizona, and California",
-    start: "Nov 2022",
-    end: "Nov 2024",
-    bullets: [
-      "Led and trained multiple teams, traveling to work alongside them and coach outreach and communication.",
-      "Planned and led 100+ meetings and trainings for groups of roughly 10 to 150 people.",
-    ],
-  },
-  {
-    title: "Customer Engagement Specialist",
-    organization: "Engagex Insurance Marketing",
-    location: "Provo, UT",
-    end: "2025",
-    bullets: [
-      "Ranked among the top ten callers on the floor, beating call-volume and performance targets.",
-    ],
-  },
+/** The "Things I do" list. Each one is backed by a project or skill above. */
+export const strengths: string[] = [
+  "Product ideas, taken from first sketch to launch.",
+  "Websites and online stores built in React and Next.js.",
+  "Desktop software and plugins written in Ruby.",
+  "Financial models, pricing, and breakeven analysis.",
+  "Market and competitor research.",
+  "Writing and public speaking.",
 ];
 
 export const education: Education[] = [
@@ -151,27 +107,3 @@ export const education: Education[] = [
     ],
   },
 ];
-
-export const skills: { group: string; items: string[] }[] = [
-  {
-    group: "Analysis",
-    items: [
-      "Financial modeling",
-      "Margin and breakeven analysis",
-      "Market and competitor research",
-    ],
-  },
-  {
-    group: "Building",
-    items: ["React and Next.js", "SQL", "VBA", "Ruby", "AI-assisted development with Claude Code"],
-  },
-  {
-    group: "Communication",
-    items: ["Public speaking", "Team training and coaching", "Business writing"],
-  },
-];
-
-/** "Mar 2025 – Present", or just the end date when the start isn’t listed. */
-export function dateRange({ start, end }: Pick<Role, "start" | "end">): string {
-  return start ? `${start} – ${end}` : end;
-}

@@ -4,7 +4,9 @@
 // section of the single-page site so old links and search results still work.
 // Temporary (307) on purpose: a future redesign may bring some of them back.
 const retiredRoutes = [
-  { source: "/resume", destination: "/resume.pdf" },
+  { source: "/resume", destination: "/" },
+  // The resume PDF was taken down in December 2026.
+  { source: "/resume.pdf", destination: "/" },
   { source: "/contact", destination: "/#contact" },
   { source: "/about", destination: "/" },
   { source: "/strategy/:path*", destination: "/" },
@@ -15,8 +17,6 @@ const retiredRoutes = [
 ];
 
 const nextConfig = {
-  // @react-pdf/renderer must run as a plain Node package, not bundled.
-  serverExternalPackages: ["@react-pdf/renderer"],
   async redirects() {
     return retiredRoutes.map((route) => ({ ...route, permanent: false }));
   },

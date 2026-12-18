@@ -1,31 +1,57 @@
-import { profile } from "@/content/profile";
+import { profile, projects } from "@/content/profile";
+
+const columns = [
+  {
+    heading: "This Site",
+    links: [
+      { label: "Back to Top", href: "#top" },
+      { label: "Projects", href: "/#projects" },
+      { label: "Things I Do", href: "/#things-i-do" },
+      { label: "Contact", href: "/#contact" },
+    ],
+  },
+  {
+    heading: "Also by Jaxson",
+    links: projects
+      .filter((project) => project.name !== "Yeti Welding")
+      .map((project) => ({ label: project.name, href: project.url, external: true })),
+  },
+  {
+    heading: "Elsewhere",
+    links: [
+      { label: "LinkedIn", href: profile.linkedIn, external: true },
+      { label: "Email", href: `mailto:${profile.email}` },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-0 bg-layout text-scribe">
-      <div className="page-width py-20 md:py-28">
-        <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
-          Get in touch
-        </h2>
-        <p className="mt-8">
-          <a
-            href={`mailto:${profile.email}`}
-            className="break-words text-[clamp(1.25rem,5.4vw,2.75rem)] font-medium leading-tight text-white underline decoration-scribe/40 decoration-2 underline-offset-[0.22em] transition-colors hover:decoration-white"
-          >
-            {profile.email}
-          </a>
-        </p>
-        <p className="mt-8 text-lg">
-          <a
-            href={profile.linkedIn}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center font-medium underline decoration-scribe/40 decoration-2 underline-offset-4 transition-colors hover:decoration-white"
-          >
-            LinkedIn
-          </a>
-        </p>
-        <p className="mt-16 text-sm text-scribe/75">
+    <footer data-bg="#252222" className="bg-ink text-cream">
+      <div className="page-width pb-12 pt-24 md:pt-32">
+        <div className="grid gap-12 sm:grid-cols-3">
+          {columns.map((column) => (
+            <div key={column.heading}>
+              <h2 className="font-serif text-xl font-semibold">{column.heading}</h2>
+              <ul className="mt-5 space-y-1">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      {...("external" in link && link.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="inline-flex min-h-11 items-center font-serif text-xl font-semibold text-dust transition-colors hover:text-cream"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-20 font-sans text-sm text-dust md:mt-28">
           © {new Date().getFullYear()} {profile.name}, {profile.location}
         </p>
       </div>
