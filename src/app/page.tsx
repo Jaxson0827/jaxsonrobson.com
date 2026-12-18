@@ -33,8 +33,7 @@ export default function Home() {
           data-hero
           className="relative flex min-h-[100svh] flex-col items-center justify-center px-6 pb-16 pt-28 text-center"
         >
-          <h1 className="rise font-serif text-[clamp(3rem,9.5vw,7.25rem)] font-bold leading-[1.08] tracking-[-0.015em]">
-            <span className="sr-only">{profile.name}: </span>
+          <h1 className="rise font-serif text-[clamp(2.75rem,8.5vw,6.75rem)] font-bold leading-[1.08] tracking-[-0.015em]">
             {profile.tagline.map((line, i) => (
               <span key={line} className="line block overflow-hidden pb-[0.1em]">
                 <span style={{ "--i": i } as React.CSSProperties}>{line}</span>

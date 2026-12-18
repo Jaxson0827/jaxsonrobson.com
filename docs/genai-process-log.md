@@ -200,6 +200,10 @@ browser, and GitHub.
   and a "shop drawing" theme. I wanted the site to feel like ollivere.co, not like a steel
   shop.
 - I removed my job history. The site is about what I've created and started.
+- I rejected the AI's headline ("Bold Ideas. Actually Built.") and its five alternatives as
+  cheesy. I had it pull the actual headlines from 17 similar personal sites instead. Almost
+  all of them lead with a name or a greeting, not a slogan, so I chose "Hello, my name's
+  Jaxson."
 
 ## Session template (copy for each new session)
 

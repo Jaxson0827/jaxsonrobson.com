@@ -21,7 +21,7 @@ const lato = Lato({
 
 const siteUrl = getSiteUrl();
 
-const title = `${profile.name} | ${profile.tagline.join(" ")}`;
+const title = profile.name;
 const { description } = profile;
 
 export const metadata: Metadata = {

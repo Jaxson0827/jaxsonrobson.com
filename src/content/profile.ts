@@ -34,10 +34,10 @@ export const profile = {
   website: "jaxsonrobson.com",
   photoUrl: "/headshot.jpg",
   /** The big two-line headline at the top of the page. */
-  tagline: ["Bold Ideas.", "Actually Built."],
+  tagline: ["Hello,", "my name’s Jaxson."],
   /** The first paragraph after the headline. */
   intro:
-    "Hi, I’m Jaxson. I’m a business student at BYU who turns ideas into products: software for steel fabricators, an online store for custom steel, and websites that let customers design what they’re buying.",
+    "I’m a business student at BYU who turns ideas into products: software for steel fabricators, an online store for custom steel, and websites that let customers design what they’re buying.",
   goal: "Next, I want to work alongside founders. I’m looking for a venture capital internship.",
   /** Shown in search results and link previews. */
   description:

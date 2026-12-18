@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 
-export const alt = `${profile.name}: ${profile.tagline.join(" ")}`;
+export const alt = `${profile.tagline.join(" ")} ${profile.website}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default async function Image() {
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           {profile.tagline.map((line) => (
-            <div key={line} style={{ fontFamily: "Lora", fontSize: 92, lineHeight: 1.12 }}>
+            <div key={line} style={{ fontFamily: "Lora", fontSize: 78, lineHeight: 1.15 }}>
               {line}
             </div>
           ))}
@@ -46,14 +46,14 @@ export default async function Image() {
               marginTop: 44,
             }}
           >
-            {profile.name}
+            {profile.website}
           </div>
         </div>
         <img
           src={`data:image/jpeg;base64,${photo.toString("base64")}`}
           alt=""
-          width={300}
-          height={300}
+          width={270}
+          height={270}
           style={{ borderRadius: 9999 }}
         />
       </div>
